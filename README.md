@@ -89,7 +89,12 @@ npm run dev
 
 ## ☁️ Deployment
 
-### Backend → Render
+### Backend → SnapDeploy
+1. Deploy the GitHub repository with the root directory set to `backend`.
+2. The backend Dockerfile installs CPU-only PyTorch to avoid downloading unused CUDA libraries.
+3. Set `MODEL_PATH` to `YOLOv11s_Pothole_Trained.pt` and `FRONTEND_ORIGINS` to your Vercel site origin.
+4. Use port `8000` and verify the deployment at `/health`.
+
 ### Frontend → Vercel (initial deploy)
 1. Import the same GitHub repository into [Vercel](https://vercel.com).
 2. Set the **Root Directory** to `frontend` and use the Vite preset.
@@ -102,7 +107,7 @@ npm run dev
 4. Confirm the service is running by opening `https://<your-render-service>.onrender.com/health`; it should return `{"status":"ok"}`.
 
 ### Connect the services
-In Vercel's project settings, set `VITE_BACKEND_URL` to the Render service URL (without a trailing slash), then redeploy the frontend.
+In Vercel's project settings, set `VITE_BACKEND_URL` to your backend service URL (without a trailing slash), then redeploy the frontend.
 
 ---
 
